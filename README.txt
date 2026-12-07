@@ -65,6 +65,7 @@ srun -p class2 -N 1 --gres=gpu:1 \
   bash test.sh datasets_single 7 all
 
 
+
 # (1,256,1) block dim
 
 srun -p class2 -N 1 --gres=gpu:1 \
@@ -83,8 +84,6 @@ srun -p class2 -N 1 --gres=gpu:1 \
 
 #### how to open .tsv file!
 sed ':x s/\(^\|\t\)\t/\1 \t/; t x' < [file name].tsv | column -t -s $'\t'
-sed ':x s/\(^\|\t\)\t/\1 \t/; t x' < summary_all.tsv | column -t -s $'\t'
-
 sed ':x s/\(^\|\t\)\t/\1 \t/; t x' < summary.tsv | column -t -s $'\t'
 
 
