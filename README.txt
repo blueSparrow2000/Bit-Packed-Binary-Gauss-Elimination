@@ -80,8 +80,8 @@ srun -p class2 -N 1 --gres=gpu:1 \
 # how to see the results
 # go to datasets or datasets_new folder
 
-#### .tsv file열어보기!
-sed ':x s/\(^\|\t\)\t/\1 \t/; t x' < [파일 이름].tsv | column -t -s $'\t'
+#### how to open .tsv file!
+sed ':x s/\(^\|\t\)\t/\1 \t/; t x' < [file name].tsv | column -t -s $'\t'
 sed ':x s/\(^\|\t\)\t/\1 \t/; t x' < summary_all.tsv | column -t -s $'\t'
 
 sed ':x s/\(^\|\t\)\t/\1 \t/; t x' < summary.tsv | column -t -s $'\t'
