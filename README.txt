@@ -1,5 +1,6 @@
 ####################################################################
-# gf2_cuda: implemented bit packing and use of XOR instead of integer addition and modulo operation, and no need for partial pivoting kernel
+# gf2_cuda: implemented bit packing and use of XOR instead of integer addition and modulo operation, and no need for partial pivoting kernel             
+Major speedup: Bit packing + pivot reuse 
 ################################################################
 
 ## build
