@@ -239,7 +239,7 @@ int main(int argc, char **argv)
         if (argc == 4) repeats = positive_integer(argv[3], 0);
     }
     if (repeats > 10000) fail("Use at most 10000 timing repetitions.");
-    input = read_input(input_path, &m, &n, &expected, &expected_rank);
+    input = read_input(input_path, &m, &n, &expected, &expected_rank);         // Given Input matrix is bit-packed once and saved in the host RAM throught each trials! So you only have to do it once  
     if (separate_answer) {
         if (expected != NULL) fail("--case input must not contain an inline EXPECTED section.");
         expected = read_answer(answer_path, m, n, &expected_rank);
