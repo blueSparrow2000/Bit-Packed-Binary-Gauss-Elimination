@@ -29,7 +29,7 @@ static void token(FILE *f, char *buffer)
 }
 
 
-// Reads .txt matrix file's 0,1 and performs bit-packing and store them in input matrix 'a'
+// [Bit packing function] Reads .txt matrix file's 0,1 and performs bit-packing and store them in input matrix 'a'
 static void read_bits(FILE *f, uint32_t *a, int m, int n)
 {
     char buffer[128];
@@ -53,10 +53,10 @@ static uint32_t *read_input(const char *path, int *m, int *n, uint32_t **expecte
     char buffer[128];
     uint32_t *input;
     if (f == NULL) fail("Cannot open input matrix file.");
-    token(f, buffer); *m = positive_integer(buffer, 0);
-    token(f, buffer); *n = positive_integer(buffer, 0);
-    input = (uint32_t *)host_alloc(matrix_bytes(*m, *n));
-    read_bits(f, input, *m, *n);
+    token(f, buffer); *m = positive_integer(buffer, 0);     // save matrix row size
+    token(f, buffer); *n = positive_integer(buffer, 0);     // save matrix column size
+    input = (uint32_t *)host_alloc(matrix_bytes(*m, *n));   // allocate input matrix in host RAM
+    read_bits(f, input, *m, *n);                            // fill the bitipacked matrix 'input'
     *expected = NULL;
     *expected_rank = -1;
     if (fscanf(f, "%127s", buffer) == 1) {
