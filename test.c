@@ -28,6 +28,8 @@ static void token(FILE *f, char *buffer)
     if (fscanf(f, "%127s", buffer) != 1) fail("Unexpected end of matrix file.");
 }
 
+
+// Reads .txt matrix file's 0,1 and performs bit-packing and store them in input matrix 'a'
 static void read_bits(FILE *f, uint32_t *a, int m, int n)
 {
     char buffer[128];
@@ -43,6 +45,8 @@ static void read_bits(FILE *f, uint32_t *a, int m, int n)
     }
 }
 
+// The original code packs the input matrix once per program run and keeps it in host RAM
+// Each iteration copies that same array to the GPU
 static uint32_t *read_input(const char *path, int *m, int *n, uint32_t **expected, int *expected_rank)
 {
     FILE *f = fopen(path, "r");
